@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0">{{ asset.name }}</h2>
+  <a class="btn btn-secondary" href="{% url 'asset_list' %}">Back</a>
+</div>
+
+<div class="mb-3">
+  <div><strong>Type:</strong> {{ asset.asset_type }}</div>
+  <div><strong>Cost:</strong> {{ asset.cost }}</div>
+  <div><strong>Assigned:</strong>
+    {% if asset.assigned_to %}{{ asset.assigned_to.username }}{% else %}Unassigned{% endif %}
+  </div>
+</div>
+
+<a class="btn btn-warning mb-3" href="{% url 'add_maintenance' asset.pk %}">
+  Add Maintenance Record
+</a>
+
+<h4>Maintenance History</h4>
+<table class="table table-striped bg-white">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Description</th>
+      <th>Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for log in asset.maintenance_logs.all %}
+      <tr>
+        <td>{{ log.service_date }}</td>
+        <td>{{ log.description }}</td>
+        <td>{{ log.cost }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">No maintenance logs yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

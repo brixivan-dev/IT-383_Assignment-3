@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0">Asset List</h2>
+
+  <a href="{% url 'export_assets_csv' %}" class="btn btn-success">
+    Export to CSV
+  </a>
+</div>
+
+<table class="table table-bordered bg-white">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Cost</th>
+      <th>Assigned User</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for asset in assets %}
+      <tr>
+        <td>{{ asset.name }}</td>
+        <td>{{ asset.asset_type }}</td>
+        <td>{{ asset.cost }}</td>
+        <td>{% if asset.assigned_to %}{{ asset.assigned_to.username }}{% else %}Unassigned{% endif %}</td>
+        <td>
+          <a class="btn btn-primary btn-sm" href="{% url 'asset_detail' asset.pk %}">View</a>
+          <a class="btn btn-warning btn-sm" href="{% url 'add_maintenance' asset.pk %}">Add Maintenance</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<nav>
+  <ul class="pagination justify-content-center">
+
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+      <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+      </li>
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+
+  </ul>
+</nav>
+
+{% endblock %}
